@@ -1,9 +1,9 @@
-import { uploadForm } from './form.js';
-export const hashtagInput = document.querySelector('.text__hashtags');
-const commentInput = document.querySelector('.text__description');
 const MAX_HASHTAGS = 5;
 const MAX_SYMBOLS = 20;
 const MAX_COMMENT_SYMBOLS = 140;
+const uploadForm = document.querySelector('.img-upload__form');
+const hashtagInput = document.querySelector('.text__hashtags');
+const commentInput = document.querySelector('.text__description');
 let errorMessage = '';
 
 const error = () => errorMessage;
@@ -60,7 +60,7 @@ const isHashtagValid = (value) => {
 export const pristine = new Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
   errorClass: 'img-upload__field-wrapper--error',
-  errorTextParent: 'img-upload__field-wrapper', // куда добавлять класс при ошибке
+  errorTextParent: 'img-upload__field-wrapper',
 
 });
 pristine.addValidator(hashtagInput, isHashtagValid, error, 2, false);
@@ -73,18 +73,10 @@ const commentPristine = new Pristine(commentInput, {
 
 commentPristine.addValidator(commentInput, (value) => {
   if (!value) {
-    return true; // пустая строка — допустима
+    return true;
   }
 
   return value.length <= MAX_COMMENT_SYMBOLS;
 }, 'Длина комментария не должна превышать 140 символов');
 
-const onFormSubmit = (evt) => {
-  evt.preventDefault();
-
-  if (pristine.validate()) {
-    hashtagInput.value = hashtagInput.value.trim().replaceAll(/\s+/g, '');
-    uploadForm.submit();
-  }
-};
-uploadForm.addEventListener('submit', onFormSubmit);
+export { hashtagInput };
