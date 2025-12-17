@@ -1,3 +1,4 @@
+const REMOVE_MESSAGE_TIMEOUT = 5000;
 export const getRandomInteger = (a, b) => {
   const lower = Math.ceil(Math.min(a, b));
   const upper = Math.floor(Math.max(a, b));
@@ -14,8 +15,6 @@ export const getUniqueId = (min, max, usedIds) => {
   return id;
 };
 
-export const getRandomArrayElement = (elements) => elements[getRandomInteger(0, elements.length - 1)];
-const REMOVE_MESSAGE_TIMEOUT = 5000;
 const body = document.body;
 
 
